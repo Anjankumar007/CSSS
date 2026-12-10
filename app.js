@@ -6,7 +6,9 @@ const SESSION_KEY = "club_session";
 const ADMIN_DEMO_ID = "admin";
 const ADMIN_DEMO_PIN = "1234";
 
-// In-memory arrays for quick filtering and rendering
+// In-memory arrays for quick filtering and rendering   
+
+
 let currentMembers = [];
 let currentEvents = [];
 let currentAnnouncements = [];
