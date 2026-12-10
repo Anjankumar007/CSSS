@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console — CSSS (Computer Science and Systems Society)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+
+    <!-- Top Navigation Bar (Admin-only links: separate from Member Portal) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand-block">
+                <div class="brand-seal">CSSS</div>
+                <div>
+                    <div class="brand-title">CSSS &mdash; Computer Science and Systems Society</div>
+                    <div class="brand-subtitle">Executive Admin Console</div>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">Club Overview</a>
+                <a href="admin.html" class="nav-link active">Admin Console</a>
+                <span class="session-pill admin">Admin</span>
+                <button type="button" id="reset-demo-btn" class="btn btn-sm">Reset Demo Data</button>
+                <button type="button" id="logout-btn" class="btn btn-sm btn-danger">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Admin CRUD Workspace -->
+        <section id="admin-workspace" class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>CSSS Records Management</h2>
+                    <p class="muted">Create, update, and remove club records across all 4 tables</p>
+                </div>
+            </div>
+
+            <!-- Feedback Banner for CRUD confirmations and validation errors -->
+            <div id="admin-feedback" class="feedback-banner hidden" role="status"></div>
+
+            <!-- Module Tab Switcher -->
+            <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="members">Members</button>
+                <button type="button" class="tab-btn" data-tab="events">Events</button>
+                <button type="button" class="tab-btn" data-tab="announcements">Announcements</button>
+                <button type="button" class="tab-btn" data-tab="activities">Activities</button>
+            </div>
+
+            <!-- TAB 1: MEMBERS CRUD -->
+            <div id="tab-members" class="admin-tab-panel">
+                <form id="add-member-form" class="crud-form">
+                    <div class="form-title">Register New Member</div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="member-roll">SRN (Roll No)</label>
+                            <input type="text" id="member-roll" placeholder="e.g. R25EF048" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-name">Full Name</label>
+                            <input type="text" id="member-name" placeholder="e.g. Neha Deshmukh" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-email">University Email</label>
+                            <input type="email" id="member-email" placeholder="neha.d@univ.edu" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-role">Role</label>
+                            <select id="member-role">
+                                <option value="Member">Member</option>
+                                <option value="President">President</option>
+                                <option value="Vice President">Vice President</option>
+                                <option value="Secretary">Secretary</option>
+                                <option value="Technical Lead">Technical Lead</option>
+                                <option value="Events Coordinator">Events Coordinator</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-password">Member Password</label>
+                            <input type="text" id="member-password" value="pass123" placeholder="e.g. pass123" required>
+                        </div>
+                        <div class="form-field">
+                            <button type="submit" class="btn btn-primary">Add Member</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SRN (Roll No)</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Role (Edit)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-members-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: EVENTS CRUD -->
+            <div id="tab-events" class="admin-tab-panel hidden">
+                <form id="add-event-form" class="crud-form">
+                    <div class="form-title">Schedule New Event</div>
+                    <div class="form-grid">
+                        <div class="form-field span-2">
+                            <label for="event-title">Event Title</label>
+                            <input type="text" id="event-title" placeholder="e.g. Compiler Construction Workshop" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="event-date">Date</label>
+                            <input type="date" id="event-date" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="event-time">Time</label>
+                            <input type="time" id="event-time" required>
+                        </div>
+                        <div class="form-field span-2">
+                            <label for="event-venue">Venue</label>
+                            <input type="text" id="event-venue" placeholder="e.g. Turing Hall, Room 204" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="event-seats">Max Seats</label>
+                            <input type="number" id="event-seats" min="1" max="500" value="40" required>
+                        </div>
+                        <div class="form-field">
+                            <button type="submit" class="btn btn-primary">Create Event</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Date &amp; Time</th>
+                                <th>Venue</th>
+                                <th>Registered</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-events-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: ANNOUNCEMENTS CRUD -->
+            <div id="tab-announcements" class="admin-tab-panel hidden">
+                <form id="add-announcement-form" class="crud-form">
+                    <div class="form-title">Post Society Announcement</div>
+                    <div class="form-grid">
+                        <div class="form-field span-2">
+                            <label for="ann-title">Title</label>
+                            <input type="text" id="ann-title" placeholder="e.g. Lab Maintenance Window" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="ann-category">Category</label>
+                            <select id="ann-category">
+                                <option value="General">General</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>&nbsp;</label>
+                            <label class="checkbox-inline">
+                                <input type="checkbox" id="ann-pinned">
+                                <span>Pin to top</span>
+                            </label>
+                        </div>
+                        <div class="form-field span-full">
+                            <label for="ann-message">Message</label>
+                            <textarea id="ann-message" placeholder="Write clear details for society members..." required></textarea>
+                        </div>
+                        <div class="form-field span-full">
+                            <div>
+                                <button type="submit" class="btn btn-primary">Post Announcement</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="admin-announcements-list" class="cards-stack"></div>
+            </div>
+
+            <!-- TAB 4: ACTIVITIES CRUD -->
+            <div id="tab-activities" class="admin-tab-panel hidden">
+                <form id="add-activity-form" class="crud-form">
+                    <div class="form-title">Log Club Activity</div>
+                    <div class="form-grid">
+                        <div class="form-field span-2">
+                            <label for="activity-title">Activity Title</label>
+                            <input type="text" id="activity-title" placeholder="e.g. Memory Allocator Study Group" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="activity-type">Type</label>
+                            <input type="text" id="activity-type" placeholder="Workshop / Sprint / Project" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="activity-coordinator">Coordinator</label>
+                            <input type="text" id="activity-coordinator" placeholder="e.g. Rohan Verma" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="activity-status">Status</label>
+                            <select id="activity-status">
+                                <option value="Planned">Planned</option>
+                                <option value="Ongoing">Ongoing</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <button type="submit" class="btn btn-primary">Log Activity</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Coordinator</th>
+                                <th>Status (Update)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-activities-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>CSSS (Computer Science and Systems Society) &mdash; Admin Console</span>
+            <span class="mono" id="storage-mode-label">Supabase PostgreSQL</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

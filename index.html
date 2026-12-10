@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSSS — Computer Science and Systems Society</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+
+    <!-- Top Navigation Bar (Role-aware via app.js) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand-block">
+                <div class="brand-seal">CSSS</div>
+                <div>
+                    <div class="brand-title">CSSS &mdash; Computer Science and Systems Society</div>
+                    <div class="brand-subtitle">Department of Computer Science &bull; Campus Ledger</div>
+                </div>
+            </div>
+            <nav class="header-nav" id="index-header-nav">
+                <a href="index.html" class="nav-link active">Sign In</a>
+                <button type="button" id="reset-demo-btn" class="btn btn-sm">Reset Demo Data</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. Centered Login-First Screen (Visible when not logged in; zero club data preview) -->
+        <section id="login-gate" class="panel login-gate-wrap" aria-label="Club Sign In">
+            <div class="panel-header">
+                <div>
+                    <div class="eyebrow">CSSS Portal Access</div>
+                    <h2>Sign In to Continue</h2>
+                    <p class="muted">Select your role and enter your credentials to access the CSSS ledger.</p>
+                </div>
+            </div>
+
+            <div class="login-tabs" role="tablist">
+                <button type="button" class="tab-btn active" id="login-tab-member" data-login-role="member">
+                    Student Member
+                </button>
+                <button type="button" class="tab-btn" id="login-tab-admin" data-login-role="admin">
+                    Club Admin
+                </button>
+            </div>
+
+            <div id="login-error" class="feedback-banner error hidden" role="alert"></div>
+
+            <!-- Student Member Login Form (SRN + Password) -->
+            <form id="member-login-form" class="login-form">
+                <div class="form-field">
+                    <label for="login-member-srn">SRN (Roll No)</label>
+                    <input
+                        type="text"
+                        id="login-member-srn"
+                        placeholder="e.g. R25EF001"
+                        required
+                    >
+                </div>
+                <div class="form-field">
+                    <label for="login-member-password">Password</label>
+                    <input
+                        type="password"
+                        id="login-member-password"
+                        placeholder="Enter password"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary">Enter Member Portal &rarr;</button>
+            </form>
+
+            <!-- Club Admin Login Form -->
+            <form id="admin-login-form" class="login-form hidden">
+                <div class="form-field">
+                    <label for="login-admin-id">Admin ID</label>
+                    <input
+                        type="text"
+                        id="login-admin-id"
+                        placeholder="admin"
+                        required
+                    >
+                </div>
+                <div class="form-field">
+                    <label for="login-admin-pin">Officer PIN</label>
+                    <input
+                        type="password"
+                        id="login-admin-pin"
+                        placeholder="1234"
+                        maxlength="12"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary">Enter Admin Console &rarr;</button>
+            </form>
+
+            <div class="demo-credentials">
+                <div><strong>Demo Credentials:</strong></div>
+                <div>Student Member: SRN <span class="mono">R25EF001</span> &bull; Password <span class="mono">pass123</span></div>
+                <div>Club Admin: ID <span class="mono">admin</span> &bull; PIN <span class="mono">1234</span></div>
+            </div>
+        </section>
+
+        <!-- 2. Authenticated Club Overview (Only visible after signing in) -->
+        <div id="authenticated-overview" class="hidden">
+            <div id="overview-feedback" class="feedback-banner hidden" role="status"></div>
+            <section class="charter-banner">
+                <div class="eyebrow">Academic Charter &bull; Est. 2019</div>
+                <h1>CSSS &mdash; Computer Science and Systems Society</h1>
+                <p class="charter-text">
+                    An academic student society dedicated to systems engineering, algorithms, operating systems research,
+                    and collaborative open-source tooling.
+                </p>
+                <div class="charter-meta">
+                    <span><strong>Faculty Advisor:</strong> Dr. R. Subramanian</span>
+                    <span><strong>Reading Room:</strong> Turing Hall, Room 108</span>
+                    <span><strong>Data Mode:</strong> <span id="storage-mode-label" class="mono">Supabase PostgreSQL</span></span>
+                </div>
+            </section>
+
+            <section class="metrics-grid" aria-label="Club summary counts">
+                <div class="metric-card">
+                    <div class="metric-label">Members</div>
+                    <div class="metric-value" id="count-members">0</div>
+                    <div class="metric-note">Registered CSSS roster</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Upcoming Events</div>
+                    <div class="metric-value" id="count-events">0</div>
+                    <div class="metric-note">Scheduled colloquia &amp; labs</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Announcements</div>
+                    <div class="metric-value" id="count-announcements">0</div>
+                    <div class="metric-note">Society notices</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Activities</div>
+                    <div class="metric-value" id="count-activities">0</div>
+                    <div class="metric-note">Workshops, sprints &amp; cohorts</div>
+                </div>
+            </section>
+
+            <div class="overview-grid">
+                <div class="public-board">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Upcoming Events</h2>
+                                <p class="muted">Live CSSS event schedule</p>
+                            </div>
+                        </div>
+                        <div id="public-events-list" class="cards-stack"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Recent Announcements</h2>
+                                <p class="muted">Pinned and urgent society notices</p>
+                            </div>
+                        </div>
+                        <div id="public-announcements-list" class="cards-stack"></div>
+                    </section>
+                </div>
+
+                <aside class="panel login-panel">
+                    <div class="panel-header">
+                        <div>
+                            <div class="eyebrow">Active Session</div>
+                            <h2>Your Workspace</h2>
+                        </div>
+                    </div>
+                    <div id="active-session-box" class="feedback-banner success"></div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>CSSS (Computer Science and Systems Society) &mdash; Student Ledger System</span>
+            <span class="mono">HTML5 &bull; CSS3 &bull; Vanilla JS</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

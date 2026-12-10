@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Portal — CSSS (Computer Science and Systems Society)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="member">
+
+    <!-- Top Navigation Bar (Member-only links: zero Admin link) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand-block">
+                <div class="brand-seal">CSSS</div>
+                <div>
+                    <div class="brand-title">CSSS &mdash; Computer Science and Systems Society</div>
+                    <div class="brand-subtitle">Student Member Portal</div>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">Club Overview</a>
+                <a href="member.html" class="nav-link active">Member Portal</a>
+                <span id="nav-member-name" class="session-pill">Member</span>
+                <button type="button" id="logout-btn" class="btn btn-sm btn-danger">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Member Portal Workspace -->
+    <main class="container">
+        <div class="portal-layout">
+            <!-- Subtle Left Section Switcher -->
+            <aside class="section-switcher" aria-label="Portal sections">
+                <div class="switcher-label">Ledger Sections</div>
+                <button type="button" class="switcher-btn active" data-section="all">
+                    <span>All Sections</span>
+                </button>
+                <button type="button" class="switcher-btn" data-section="announcements">
+                    <span>Announcements</span>
+                    <span class="mono" id="nav-count-announcements">0</span>
+                </button>
+                <button type="button" class="switcher-btn" data-section="events">
+                    <span>Events &amp; RSVP</span>
+                    <span class="mono" id="nav-count-events">0</span>
+                </button>
+                <button type="button" class="switcher-btn" data-section="activities">
+                    <span>Activities Log</span>
+                    <span class="mono" id="nav-count-activities">0</span>
+                </button>
+                <button type="button" class="switcher-btn" data-section="members">
+                    <span>Member Directory</span>
+                    <span class="mono" id="nav-count-members">0</span>
+                </button>
+            </aside>
+
+            <!-- Main Portal Content -->
+            <div class="portal-main">
+                <div id="member-feedback" class="feedback-banner hidden" role="status"></div>
+
+                <!-- 1. Announcements Board -->
+                <section class="panel member-section" id="section-announcements">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Announcements Board</h2>
+                            <p class="muted">Sorted with pinned and urgent notices first</p>
+                        </div>
+                        <div class="filter-bar" id="announcement-filters">
+                            <button type="button" class="filter-btn active" data-filter="All">All</button>
+                            <button type="button" class="filter-btn" data-filter="Urgent">Urgent</button>
+                            <button type="button" class="filter-btn" data-filter="General">General</button>
+                        </div>
+                    </div>
+                    <div id="member-announcements-list" class="cards-stack"></div>
+                </section>
+
+                <!-- 2. Upcoming Events & RSVP -->
+                <section class="panel member-section" id="section-events">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Upcoming Events &amp; RSVP</h2>
+                            <p class="muted">Register to reserve a seat; availability updates immediately</p>
+                        </div>
+                    </div>
+                    <div id="member-events-list" class="events-grid"></div>
+                </section>
+
+                <!-- 3. Club Activities Log -->
+                <section class="panel member-section" id="section-activities">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Club Activities Log</h2>
+                            <p class="muted">Workshops, coding sprints, and ongoing technical projects</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Activity Title</th>
+                                    <th>Type</th>
+                                    <th>Coordinator</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="member-activities-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. Member Directory -->
+                <section class="panel member-section" id="section-members">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Member Directory</h2>
+                            <p class="muted">Verified CSSS roster by SRN and role</p>
+                        </div>
+                        <input
+                            type="search"
+                            id="member-search-input"
+                            class="search-input"
+                            placeholder="Search SRN, name, or role..."
+                            aria-label="Search members"
+                        >
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SRN (Roll No)</th>
+                                    <th>Full Name</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
+                            <tbody id="member-directory-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>CSSS (Computer Science and Systems Society) &mdash; Member Portal</span>
+            <span class="mono" id="storage-mode-label">Supabase PostgreSQL</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
