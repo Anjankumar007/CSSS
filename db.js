@@ -10,6 +10,8 @@ const SUPABASE_KEY = "sb_publishable_cO3ULo4EWQFqlL_uM8i2iQ_a6YLAXlN";
 
 const RSVP_SESSION_KEY = "csss_my_rsvps";
 
+
+
 // Initial university demo records used by Reset Demo Data
 const DEMO_DATA = {
     members: [
